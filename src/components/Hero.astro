@@ -1,0 +1,84 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowDown, Download, MapPin, Globe } from 'lucide-astro';
+import TechVisual from './TechVisual.astro';
+import { site } from '../data/site';
+
+const headline = 'Building reliable systems through technology and automation.';
+const words = headline.split(' ');
+
+// Foto profil opsional: src/assets/profile.(jpg|jpeg|png|webp)
+const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/profile.{jpg,jpeg,png,webp}', { eager: true });
+const photo = Object.values(photos)[0]?.default;
+---
+
+<section id="top" class="relative">
+  <div class="container-x grid gap-12 pb-20 pt-14 md:pb-28 md:pt-20 lg:grid-cols-12 lg:gap-8 lg:pt-24">
+    <div class="lg:col-span-7">
+      <p class="meta fade-in mb-8 flex items-center gap-3" style="--d: 0ms">
+        <span class="h-2 w-2 rounded-full bg-forest"></span>
+        Hello, I'm {site.name}.
+      </p>
+
+      <h1
+        class="font-display text-[clamp(2.75rem,7vw,5rem)] font-bold leading-[1.02] tracking-[-0.035em]"
+        aria-label={headline}
+      >
+        {
+          words.map((w, i) => (
+            <>
+              <span class="word" aria-hidden="true">
+                <span style={`--i: ${i}`}>{w}</span>
+              </span>{' '}
+            </>
+          ))
+        }
+      </h1>
+
+      <p class="fade-in mt-8 max-w-xl text-lg leading-relaxed text-mute-ink md:text-xl" style="--d: 700ms">
+        {site.title} specializing in IT Infrastructure, Cloud Computing, DevOps, and Application Development.
+      </p>
+
+      <ul class="fade-in mt-8 flex flex-wrap gap-x-8 gap-y-3" style="--d: 850ms">
+        <li class="meta flex items-center gap-2">
+          <MapPin class="h-4 w-4 text-forest" aria-hidden="true" />
+          Based in {site.location}
+        </li>
+        <li class="meta flex items-center gap-2">
+          <Globe class="h-4 w-4 text-forest" aria-hidden="true" />
+          Open to Global Opportunities
+        </li>
+      </ul>
+
+      <div class="fade-in mt-10 flex flex-col gap-3 sm:flex-row" style="--d: 1000ms">
+        <a href="#work" class="btn btn-primary justify-center">
+          Explore My Work
+          <ArrowDown class="h-4 w-4" aria-hidden="true" />
+        </a>
+        <a href={site.resume} class="btn btn-ghost justify-center" download>
+          Download Resume
+          <Download class="h-4 w-4" aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+
+    <div class="fade-in lg:col-span-5" style="--d: 500ms">
+      <div class="mx-auto aspect-[4/4.5] w-full max-w-md overflow-hidden border border-line lg:max-w-none">
+        {
+          photo ? (
+            <Image
+              src={photo}
+              alt={`Portrait of ${site.name}`}
+              class="h-full w-full object-cover"
+              widths={[480, 720, 960]}
+              sizes="(min-width: 1024px) 40vw, 90vw"
+              loading="eager"
+            />
+          ) : (
+            <TechVisual />
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>

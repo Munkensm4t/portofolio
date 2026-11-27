@@ -1,5 +1,12 @@
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
+import tailwindcss from '@tailwindcss/vite';
 
-// Jika deploy ke GitHub Pages di https://username.github.io/nama-repo,
-// tambahkan: site: 'https://username.github.io', base: '/nama-repo'
-export default defineConfig({});
+// GANTI `site` dengan domain finalmu (dipakai untuk sitemap, canonical, dan Open Graph).
+export default defineConfig({
+  site: 'https://alifdaffa.dev',
+  integrations: [sitemap()],
+  vite: {
+    plugins: [tailwindcss()],
+  },
+});

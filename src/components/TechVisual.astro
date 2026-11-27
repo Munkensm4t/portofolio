@@ -1,0 +1,70 @@
+---
+// Visual teknis halus untuk hero: diagram topologi sistem abstrak.
+// Untuk memakai foto profil, taruh file di src/assets/profile.jpg (atau .png/.webp). Hero akan memakainya otomatis.
+---
+
+<svg
+  viewBox="0 0 480 540"
+  class="h-full w-full"
+  role="img"
+  aria-label="Abstract system topology diagram: edge, application nodes, data layer, and a recovery site"
+  font-family="'JetBrains Mono Variable', monospace"
+>
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#DADADA"></circle>
+    </pattern>
+  </defs>
+  <rect width="480" height="540" fill="#F3F3F1"></rect>
+  <rect width="480" height="540" fill="url(#dots)"></rect>
+
+  <!-- connections -->
+  <g fill="none" stroke="#111111" stroke-width="1.25">
+    <path d="M240 108 V150 H120 V196"></path>
+    <path d="M240 108 V196"></path>
+    <path d="M240 108 V150 H360 V196"></path>
+    <path d="M120 240 V290 H240 V338"></path>
+    <path d="M240 240 V338"></path>
+    <path d="M360 240 V290 H240"></path>
+  </g>
+  <g fill="none" stroke="#526B5B" stroke-width="1.5">
+    <path d="M96 108 V150 H120"></path>
+    <path d="M240 382 V452" stroke-dasharray="5 5"></path>
+  </g>
+
+  <!-- nodes -->
+  <g stroke="#111111" stroke-width="1.25" fill="#FFFFFF">
+    <rect x="192" y="64" width="96" height="44"></rect>
+    <rect x="72" y="196" width="96" height="44"></rect>
+    <rect x="192" y="196" width="96" height="44"></rect>
+    <rect x="312" y="196" width="96" height="44"></rect>
+    <rect x="192" y="338" width="96" height="44"></rect>
+  </g>
+  <rect x="48" y="64" width="96" height="44" fill="#C8D6C5" stroke="#526B5B" stroke-width="1.25"></rect>
+  <rect x="192" y="452" width="96" height="44" fill="none" stroke="#526B5B" stroke-width="1.25" stroke-dasharray="5 4"></rect>
+
+  <!-- labels -->
+  <g font-size="12" letter-spacing="1.5" fill="#111111" text-anchor="middle">
+    <text x="240" y="90">EDGE</text>
+    <text x="120" y="222">APP</text>
+    <text x="240" y="222">APP</text>
+    <text x="360" y="222">APP</text>
+    <text x="240" y="364">DATA</text>
+    <text x="96" y="90" fill="#526B5B">CI/CD</text>
+    <text x="240" y="478" fill="#526B5B">RECOVERY</text>
+  </g>
+
+  <!-- status dots -->
+  <g fill="#526B5B">
+    <circle cx="282" cy="70" r="3"></circle>
+    <circle cx="162" cy="202" r="3"></circle>
+    <circle cx="282" cy="202" r="3"></circle>
+    <circle cx="402" cy="202" r="3"></circle>
+    <circle cx="282" cy="344" r="3"></circle>
+  </g>
+
+  <g font-size="10" letter-spacing="1.2" fill="#666666">
+    <text x="252" y="425">replication</text>
+    <text x="32" y="520">// systems.status = "operational"</text>
+  </g>
+</svg>

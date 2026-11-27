@@ -1,0 +1,42 @@
+---
+import SectionHeader from './SectionHeader.astro';
+import { aboutHighlights } from '../data/site';
+---
+
+<section id="about" class="border-t border-line py-20 md:py-28">
+  <div class="container-x grid gap-12 lg:grid-cols-12 lg:gap-8">
+    <SectionHeader class="lg:col-span-5" index="01" label="About" title="A Little About Me" />
+
+    <div class="lg:col-span-7" data-reveal style="--d: 120ms">
+      <div class="space-y-6 text-[1.0625rem] leading-[1.75] md:text-[1.125rem]">
+        <p>
+          I'm a Senior IT Officer at PT. Mandiri International Technology, an ICT company providing IT outsourcing
+          services, primarily to the banking sector. I lead a small team that covers IT Application &amp; Development
+          and IT Operations &amp; Support.
+        </p>
+        <p class="text-mute-ink">
+          My career started in IT operations and support, then grew into building and deploying applications, and
+          running the infrastructure underneath them. That path is why I'm comfortable on both sides of the stack:
+          writing a Laravel or Flutter application, and keeping the servers, containers, and pipelines behind it
+          reliable.
+        </p>
+        <p class="text-mute-ink">
+          My foundation is in software engineering (Informatics Engineering, Universitas Pancasila), and I'm
+          currently pursuing a Master's degree in Data Science at Bina Nusantara University. I'm now looking to
+          take on international opportunities in IT infrastructure, DevOps, and cloud.
+        </p>
+      </div>
+
+      <ul class="mt-12 grid gap-x-10 gap-y-0 border-t border-line sm:grid-cols-2">
+        {
+          aboutHighlights.map((h) => (
+            <li class="flex gap-3 border-b border-line py-4 text-[0.9375rem] leading-snug">
+              <span class="mt-[0.45rem] h-1.5 w-1.5 shrink-0 bg-forest" aria-hidden="true" />
+              {h}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

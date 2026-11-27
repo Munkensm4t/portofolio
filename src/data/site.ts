@@ -1,81 +1,67 @@
-// Semua isi website ada di file ini. Edit saja, tidak perlu menyentuh file lain.
+// Informasi umum situs. Kolom bertanda TODO harus kamu ganti sebelum dipublikasikan.
 
 export const site = {
-  name: 'Alif Daffa Apriansyah',
+  name: 'Alif Daffa',
+  fullName: 'Alif Daffa Apriansyah',
+  logo: 'ALIF',
   title: 'Senior IT Officer',
-  tagline:
-    'Membangun dan menjaga sistem IT yang andal untuk lingkungan perbankan, sambil mendalami data science.',
+  location: 'Indonesia',
+  url: 'https://alifdaffa.dev', // TODO: samakan dengan `site` di astro.config.mjs
+  email: 'your.email@example.com', // TODO
+  linkedin: 'https://www.linkedin.com/in/your-profile', // TODO
+  github: 'https://github.com/your-username', // TODO
+  resume: '/resume.pdf', // TODO: taruh file CV di public/resume.pdf
   description:
-    'Portofolio Alif Daffa Apriansyah, Senior IT Officer dengan fokus pada IT Operations, pengembangan aplikasi, dan data science.',
-  email: 'email@contoh.com', // ganti dengan emailmu
-  links: [
-    { label: 'GitHub', href: 'https://github.com/username' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/username' },
+    'Alif Daffa is a Senior IT Officer specializing in IT Infrastructure, Cloud Computing, DevOps, and Application Development. Based in Indonesia and open to global opportunities.',
+  keywords: [
+    'IT Infrastructure',
+    'DevOps',
+    'Cloud Computing',
+    'AWS',
+    'Docker',
+    'Proxmox',
+    'IT Governance',
+    'Automation',
+    'Laravel',
   ],
-  cv: '/cv.pdf', // taruh file CV di folder public/ dengan nama cv.pdf, atau hapus baris ini
 };
 
-export const about = [
-  'Saya Senior IT Officer di PT. Mandiri International Technology (MITech), perusahaan ICT yang menyediakan layanan IT outsourcing, terutama untuk klien perbankan. Saya memimpin tim kecil yang menangani IT Application & Development serta IT Operation & Support.',
-  'Latar belakang saya di Software Engineering (Teknik Informatika, Universitas Pancasila). Saat ini saya menempuh studi Magister Data Science di Universitas Bina Nusantara untuk memperdalam analisis data dan machine learning.',
+export const nav = [
+  { label: 'Work', href: '/#work', id: 'work' },
+  { label: 'About', href: '/#about', id: 'about' },
+  { label: 'Expertise', href: '/#expertise', id: 'expertise' },
+  { label: 'Experience', href: '/#experience', id: 'experience' },
+  { label: 'Contact', href: '/#contact', id: 'contact' },
 ];
 
-export const experience = [
-  {
-    role: 'Senior IT Officer',
-    org: 'PT. Mandiri International Technology (MITech)',
-    period: 'Sekarang',
-    points: [
-      'Memimpin tim IT Application & Development dan IT Operation & Support.',
-      'Mengelola infrastruktur, keamanan, dan kepatuhan IT untuk klien perbankan.',
-      'Menyusun standar kerja dan praktik terbaik untuk tim.',
-    ],
-  },
-  {
-    role: 'IT Operations & Support',
-    org: 'PT. Mandiri International Technology (MITech)',
-    period: 'Awal karier',
-    points: ['Mendukung operasional IT harian di posisi back office sebelum naik ke peran senior.'],
-  },
+export const aboutHighlights = [
+  'Senior IT Officer leading IT Application & Development and IT Operations & Support',
+  'Hands-on IT infrastructure: Linux, Proxmox, Docker, and AWS',
+  'Cloud and DevOps delivery with CI/CD pipelines and containerized deployments',
+  'Application development with Laravel, Flutter, and REST APIs',
+  'Automation and digital transformation of everyday business processes',
+  'Open to international opportunities in infrastructure, DevOps, and cloud',
 ];
 
-export const projects = [
+export const expertise = [
   {
-    name: 'Nama Proyek 1',
-    desc: 'Satu atau dua kalimat tentang masalah yang diselesaikan dan hasilnya.',
-    tags: ['AWS', 'Python'],
-    href: 'https://github.com/username/proyek-1',
+    no: '01',
+    title: 'Infrastructure & Systems',
+    items: ['Linux', 'Proxmox', 'Windows Server', 'Networking', 'Server Administration'],
   },
   {
-    name: 'Nama Proyek 2',
-    desc: 'Jelaskan peranmu dan dampaknya, misalnya efisiensi atau waktu yang dihemat.',
-    tags: ['Microsoft 365', 'PowerShell'],
-    href: 'https://github.com/username/proyek-2',
+    no: '02',
+    title: 'Cloud & DevOps',
+    items: ['AWS', 'Docker', 'CI/CD', 'Nginx', 'Git', 'GitHub Actions', 'Infrastructure Management'],
   },
   {
-    name: 'Nama Proyek 3',
-    desc: 'Proyek data science atau analisis dari studi Magistermu bisa ditaruh di sini.',
-    tags: ['Data Science', 'SQL'],
-    href: '',
-  },
-];
-
-export const education = [
-  {
-    degree: 'Magister Data Science',
-    school: 'Universitas Bina Nusantara',
-    period: 'Sedang berjalan',
+    no: '03',
+    title: 'Application Development',
+    items: ['PHP', 'Laravel', 'Python', 'Flutter', 'Astro', 'REST API'],
   },
   {
-    degree: 'S1 Teknik Informatika',
-    school: 'Universitas Pancasila',
-    period: 'Lulus',
+    no: '04',
+    title: 'IT Operations & Governance',
+    items: ['IT Support', 'IT GRC', 'ITSM', 'IT Automation', 'IT Governance', 'Risk Management'],
   },
-];
-
-export const skills = [
-  { group: 'Infrastruktur', items: ['AWS', 'Microsoft 365', 'Entra ID', 'Disaster Recovery'] },
-  { group: 'Pengembangan', items: ['Software Engineering', 'Scripting', 'Basis Data'] },
-  { group: 'Data', items: ['Data Science', 'Analisis Data'] },
-  { group: 'Kepemimpinan', items: ['Manajemen Tim', 'IT Governance', 'Kepatuhan Keamanan'] },
 ];

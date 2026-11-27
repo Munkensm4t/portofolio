@@ -1,0 +1,78 @@
+---
+import { Mail, Linkedin, Github, Download, ArrowUpRight } from 'lucide-astro';
+import { site } from '../data/site';
+
+const channels = [
+  { label: 'Email', value: site.email, href: `mailto:${site.email}`, icon: Mail, download: false },
+  { label: 'LinkedIn', value: 'Connect on LinkedIn', href: site.linkedin, icon: Linkedin, download: false },
+  { label: 'GitHub', value: 'Browse my code', href: site.github, icon: Github, download: false },
+  { label: 'Resume', value: 'Download PDF', href: site.resume, icon: Download, download: true },
+];
+---
+
+<section id="contact" class="border-t border-line bg-offwhite py-20 md:py-28">
+  <div class="container-x">
+    <p class="meta mb-5 flex items-center gap-3" data-reveal>
+      <span class="text-forest">06</span>
+      <span class="h-px w-8 bg-line"></span>
+      <span>Contact</span>
+    </p>
+    <h2
+      class="h-section max-w-[16ch] text-balance md:max-w-[20ch] md:text-[clamp(2.5rem,5.5vw,4rem)]"
+      data-reveal
+      style="--d: 80ms"
+    >
+      Let's Build Something Great Together.
+    </h2>
+
+    <div class="mt-12 grid gap-12 lg:mt-16 lg:grid-cols-12 lg:gap-8">
+      <p class="max-w-lg text-lg text-mute-ink lg:col-span-5" data-reveal style="--d: 160ms">
+        I'm always interested in connecting with professionals, exploring new opportunities, and working on
+        meaningful technology projects.
+      </p>
+
+      <ul class="border-t border-ink lg:col-span-7" data-reveal style="--d: 220ms">
+        {
+          channels.map((c) => (
+            <li class="border-b border-line">
+              <a
+                href={c.href}
+                class="group flex min-h-16 items-center justify-between gap-4 py-4 transition-colors duration-300 hover:bg-sage/40 sm:px-2"
+                target={c.href.startsWith('http') ? '_blank' : undefined}
+                rel={c.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                download={c.download ? '' : undefined}
+              >
+                <span class="flex items-center gap-4">
+                  <c.icon class="h-5 w-5 text-forest" aria-hidden="true" />
+                  <span>
+                    <span class="meta block">{c.label}</span>
+                    <span class="break-all font-display text-lg font-medium md:text-xl">{c.value}</span>
+                  </span>
+                </span>
+                <ArrowUpRight
+                  class="h-5 w-5 shrink-0 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                  aria-hidden="true"
+                />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <dl class="mt-16 grid gap-6 border-t border-line pt-8 sm:grid-cols-3" data-reveal>
+      <div>
+        <dt class="meta">Location</dt>
+        <dd class="mt-1">Based in {site.location}</dd>
+      </div>
+      <div>
+        <dt class="meta">Availability</dt>
+        <dd class="mt-1">Open to international opportunities</dd>
+      </div>
+      <div>
+        <dt class="meta">Interests</dt>
+        <dd class="mt-1">IT Infrastructure, DevOps, Cloud &amp; Automation</dd>
+      </div>
+    </dl>
+  </div>
+</section>

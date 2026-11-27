@@ -1,0 +1,84 @@
+---
+import { Menu, X } from 'lucide-astro';
+import { site, nav } from '../data/site';
+
+interface Props {
+  current?: string;
+}
+const { current } = Astro.props;
+---
+
+<header class="sticky top-0 z-50 border-b border-line bg-white/90 backdrop-blur">
+  <div class="container-x flex h-16 items-center justify-between">
+    <a href="/#top" class="font-display text-lg font-bold tracking-[0.18em]" aria-label={`${site.name}, home`}>
+      {site.logo}<span class="text-forest">.</span>
+    </a>
+
+    <nav aria-label="Main" class="hidden items-center gap-8 md:flex">
+      {
+        nav.map((item) => (
+          <a
+            href={item.href}
+            class="nav-link"
+            data-nav-link
+            data-id={item.id}
+            aria-current={current === item.id ? 'true' : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <button
+      id="menu-btn"
+      type="button"
+      class="-mr-2 inline-flex h-11 w-11 items-center justify-center md:hidden"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label="Open menu"
+    >
+      <Menu class="icon-open h-5 w-5" />
+      <X class="icon-close hidden h-5 w-5" />
+    </button>
+  </div>
+
+  <div id="mobile-menu" class="hidden border-t border-line bg-white md:hidden">
+    <nav aria-label="Mobile" class="container-x flex flex-col py-2">
+      {
+        nav.map((item, i) => (
+          <a
+            href={item.href}
+            class="flex min-h-12 items-center justify-between border-b border-line/70 py-3 text-base last:border-b-0 hover:bg-sage/40"
+            data-mobile-link
+          >
+            {item.label}
+            <span class="meta">{String(i + 1).padStart(2, '0')}</span>
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('menu-btn') as HTMLButtonElement | null;
+  const menu = document.getElementById('mobile-menu');
+  if (btn && menu) {
+    const toggle = (open: boolean) => {
+      menu.classList.toggle('hidden', !open);
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      btn.querySelector('.icon-open')?.classList.toggle('hidden', open);
+      btn.querySelector('.icon-close')?.classList.toggle('hidden', !open);
+    };
+    btn.addEventListener('click', () => toggle(menu.classList.contains('hidden')));
+    menu.querySelectorAll('[data-mobile-link]').forEach((a) => a.addEventListener('click', () => toggle(false)));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') toggle(false);
+    });
+    window.matchMedia('(min-width: 768px)').addEventListener('change', (m) => {
+      if (m.matches) toggle(false);
+    });
+  }
+</script>

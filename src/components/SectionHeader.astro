@@ -1,0 +1,18 @@
+---
+interface Props {
+  index: string;
+  label: string;
+  title: string;
+  class?: string;
+}
+const { index, label, title, class: className = '' } = Astro.props;
+---
+
+<div class={className} data-reveal>
+  <p class="meta mb-5 flex items-center gap-3">
+    <span class="text-forest">{index}</span>
+    <span class="h-px w-8 bg-line"></span>
+    <span>{label}</span>
+  </p>
+  <h2 class="h-section max-w-[18ch] text-balance">{title}</h2>
+</div>

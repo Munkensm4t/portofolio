@@ -1,0 +1,44 @@
+---
+import SectionHeader from './SectionHeader.astro';
+import { certifications, statusLabel, type CertStatus } from '../data/experience';
+
+const order: CertStatus[] = ['obtained', 'in-progress', 'planned'];
+const groups = order
+  .map((status) => ({ status, items: certifications.filter((c) => c.status === status) }))
+  .filter((g) => g.items.length > 0);
+---
+
+<section id="certifications" class="border-t border-line py-20 md:py-28">
+  <div class="container-x">
+    <SectionHeader index="05" label="Learning" title="Certifications & Professional Development" />
+
+    <div class="mt-14 space-y-12 md:mt-20">
+      {
+        groups.map((g, gi) => (
+          <div class="grid gap-4 md:grid-cols-12 md:gap-8" data-reveal style={`--d: ${gi * 80}ms`}>
+            <p class="meta flex items-center gap-2 self-start md:col-span-3 md:pt-4">
+              <span
+                class:list={[
+                  'h-2 w-2 rounded-full',
+                  g.status === 'obtained' && 'bg-forest',
+                  g.status === 'in-progress' && 'border border-forest bg-sage',
+                  g.status === 'planned' && 'border border-mute',
+                ]}
+                aria-hidden="true"
+              />
+              {statusLabel[g.status]}
+            </p>
+            <ul class="border-t border-ink md:col-span-9">
+              {g.items.map((c) => (
+                <li class="flex flex-col gap-1 border-b border-line py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                  <span class="font-display text-lg font-medium leading-snug tracking-tight md:text-xl">{c.name}</span>
+                  <span class="meta shrink-0">{c.issuer}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

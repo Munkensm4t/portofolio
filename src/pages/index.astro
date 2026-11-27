@@ -1,103 +1,20 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import { site, about, experience, projects, education, skills } from '../data/site';
+import MainLayout from '../layouts/MainLayout.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Expertise from '../components/Expertise.astro';
+import Projects from '../components/Projects.astro';
+import Experience from '../components/Experience.astro';
+import Certifications from '../components/Certifications.astro';
+import Contact from '../components/Contact.astro';
 ---
 
-<Layout>
-  <div class="wrap">
-    <div class="hero">
-      <h1>{site.name}</h1>
-      <p class="role">{site.title}</p>
-      <p class="tagline">{site.tagline}</p>
-      <div class="btns">
-        <a class="btn primary" href={`mailto:${site.email}`}>Hubungi saya</a>
-        {site.cv && <a class="btn" href={site.cv}>Unduh CV</a>}
-      </div>
-    </div>
-
-    <section id="tentang">
-      <h2>Tentang</h2>
-      {about.map((p) => <p>{p}</p>)}
-    </section>
-
-    <section id="pengalaman">
-      <h2>Pengalaman</h2>
-      {
-        experience.map((e) => (
-          <div class="item">
-            <div class="item-head">
-              <h3>{e.role}</h3>
-              <span class="meta">{e.period}</span>
-            </div>
-            <div class="meta">{e.org}</div>
-            <ul>
-              {e.points.map((pt) => <li>{pt}</li>)}
-            </ul>
-          </div>
-        ))
-      }
-    </section>
-
-    <section id="proyek">
-      <h2>Proyek</h2>
-      {
-        projects.map((p) => (
-          <div class="item">
-            <h3>{p.href ? <a href={p.href} target="_blank" rel="noopener">{p.name}</a> : p.name}</h3>
-            <p>{p.desc}</p>
-            <ul class="tags">
-              {p.tags.map((t) => <li>{t}</li>)}
-            </ul>
-          </div>
-        ))
-      }
-    </section>
-
-    <section id="pendidikan">
-      <h2>Pendidikan</h2>
-      {
-        education.map((e) => (
-          <div class="item">
-            <div class="item-head">
-              <h3>{e.degree}</h3>
-              <span class="meta">{e.period}</span>
-            </div>
-            <div class="meta">{e.school}</div>
-          </div>
-        ))
-      }
-    </section>
-
-    <section id="keahlian">
-      <h2>Keahlian</h2>
-      <dl class="skills">
-        {
-          skills.map((s) => (
-            <>
-              <dt>{s.group}</dt>
-              <dd>{s.items.join(' · ')}</dd>
-            </>
-          ))
-        }
-      </dl>
-    </section>
-
-    <section id="kontak">
-      <h2>Kontak</h2>
-      <p>Terbuka untuk diskusi, kolaborasi, dan peluang baru.</p>
-      <p>
-        <a href={`mailto:${site.email}`}>{site.email}</a>
-      </p>
-      <p>
-        {
-          site.links.map((l, i) => (
-            <>
-              {i > 0 && ' · '}
-              <a href={l.href} target="_blank" rel="noopener">{l.label}</a>
-            </>
-          ))
-        }
-      </p>
-    </section>
-  </div>
-</Layout>
+<MainLayout path="/">
+  <Hero />
+  <About />
+  <Expertise />
+  <Projects />
+  <Experience />
+  <Certifications />
+  <Contact />
+</MainLayout>
