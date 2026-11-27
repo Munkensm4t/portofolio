@@ -126,4 +126,54 @@ const { kind, fit = 'slice' } = Astro.props;
       </g>
     )
   }
+    {
+    kind === 'deploy' && (
+      <g fill="none" stroke="#111111" stroke-width="1.25">
+        <circle cx="62" cy="90" r="10" fill="#fff" />
+        <circle cx="62" cy="150" r="10" fill="#fff" />
+        <circle cx="62" cy="210" r="10" fill="#fff" />
+        <path d="M72 90 H110 V150 H150 M72 150 H150 M72 210 H110 V150" />
+        <rect x="150" y="40" width="270" height="220" fill="#fff" />
+        <path d="M150 68 H420" />
+        <circle cx="166" cy="54" r="3" fill="#526B5B" stroke="none" />
+        <text x="178" y="58" fill="#666" stroke="none">ON-PREMISE SERVER</text>
+        <rect x="176" y="92" width="100" height="60" />
+        <rect x="294" y="92" width="100" height="60" fill="#C8D6C5" stroke="#526B5B" />
+        <rect x="176" y="172" width="218" height="60" />
+        <path d="M188 112 H250 M188 132 H230 M306 112 H368 M306 132 H346" stroke="#858585" />
+        <path d="M188 196 H340" stroke="#DADADA" />
+        <text x="188" y="219" fill="#666" stroke="none">RHEL</text>
+        <text x="40" y="250" fill="#666" stroke="none">TESTERS</text>
+      </g>
+    )
+  }
+  {
+    kind === 'locker' && (
+      <g fill="none" stroke="#111111" stroke-width="1.25">
+        <rect x="50" y="50" width="230" height="190" fill="#fff" />
+        <path d="M126.7 50 V240 M203.3 50 V240 M50 113.3 H280 M50 176.7 H280" />
+        <rect x="126.7" y="113.3" width="76.6" height="63.4" fill="#C8D6C5" stroke="#526B5B" />
+        <g fill="#111111" stroke="none">
+          <circle cx="112" cy="82" r="3" />
+          <circle cx="188" cy="82" r="3" />
+          <circle cx="264" cy="82" r="3" />
+          <circle cx="112" cy="208" r="3" />
+          <circle cx="188" cy="208" r="3" />
+          <circle cx="264" cy="208" r="3" />
+          <circle cx="112" cy="145" r="3" />
+          <circle cx="264" cy="145" r="3" />
+        </g>
+        <g stroke="#526B5B" stroke-width="1.5">
+          <rect x="157" y="140" width="16" height="12" fill="#fff" />
+          <path d="M160 140 V135 A5 5 0 0 1 170 135 V140" />
+        </g>
+        <path d="M280 145 H340" stroke="#526B5B" stroke-dasharray="5 4" />
+        <rect x="340" y="95" width="90" height="100" fill="#fff" />
+        <path d="M354 120 H416 M354 145 H416 M354 170 H400" stroke="#DADADA" />
+        <circle cx="416" cy="108" r="3" fill="#526B5B" stroke="none" />
+        <text x="50" y="262" fill="#666" stroke="none">LOCKERS</text>
+        <text x="340" y="215" fill="#666" stroke="none">SERVER</text>
+      </g>
+    )
+  }
 </svg>
