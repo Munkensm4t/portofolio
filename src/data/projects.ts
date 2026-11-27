@@ -53,10 +53,10 @@ export const projects: Project[] = [
     ],
     technologies: ['AWS (ALB, NLB, EC2, S3)', 'Docker', 'Flutter', 'GitLab CI/CD', 'Fastlane'],
     contributions: [
-      'Designed and deployed the AWS infrastructure, including load balancers, EC2 instances, S3, and security groups.',
+      'Developed and maintained the Flutter Android app, which consumes a centralized API.',
+      'Deployed the platform on AWS with Docker across three EC2 instances, including ALB, NLB, S3, and security groups.',
       'Configured target groups, health checks, and SSL on the load balancers.',
-      'Built the CI/CD pipeline for the Android app.',
-      'Oversaw delivery of the mobile app and related projects.',
+      'Managed the end-to-end mobile release process, from APK/AAB builds to Google Play publishing, and later automated it with a CI/CD pipeline.',
     ],
     results: ['Android builds and Google Play delivery are automated instead of being handled manually.'],
   },
@@ -115,7 +115,10 @@ export const projects: Project[] = [
     challenges: ['Representing a multi-stage recruitment process clearly.', 'Delivering a reliable internal tool with simple deployment.'],
     solutions: ['A Laravel and MySQL application deployed as Docker containers on company infrastructure.'],
     technologies: ['Laravel', 'MySQL', 'Docker'],
-    contributions: ['Built the Laravel and MySQL backend.', 'Deployed and maintained the application.'],
+    contributions: [
+      'Built the backend of the Applicant Tracking System (ATS) with Laravel and MySQL for the Talent Acquisition team.',
+      'Deployed and maintained the application.',
+    ],
     results: [],
   },
   {
@@ -138,7 +141,11 @@ export const projects: Project[] = [
       'Designing a backup strategy and a DR site on a dedicated server (planning stage).',
     ],
     technologies: ['Proxmox', 'Linux', 'Docker', 'Nginx', 'Backup & Recovery'],
-    contributions: ['Administers the Linux servers and Proxmox environment.', 'Leads the DR design.'],
+    contributions: [
+      'Deploy and manage internal Laravel applications as Docker containers on Proxmox, with one dedicated VM per application for isolation.',
+      'Configure and maintain Nginx as a reverse proxy that exposes internal applications to public domains, plus the supporting database service.',
+      'Leading the design of the disaster recovery site.',
+    ],
     results: [],
   },
 ];

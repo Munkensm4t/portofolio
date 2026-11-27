@@ -7,8 +7,8 @@ export const site = {
   title: 'Senior IT Officer',
   location: 'Indonesia',
   url: 'https://alifdaffa.dev', // TODO: samakan dengan `site` di astro.config.mjs
-  email: 'your.email@example.com', // TODO
-  linkedin: 'https://www.linkedin.com/in/your-profile', // TODO
+  email: 'daffalifapr@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/alif-daffa-apriansyah-a13b59199/',
   github: 'https://github.com/your-username', // TODO
   resume: '/resume.pdf', // TODO: taruh file CV di public/resume.pdf
   description:
@@ -36,10 +36,10 @@ export const nav = [
 
 export const aboutHighlights = [
   'Senior IT Officer leading IT Application & Development and IT Operations & Support',
-  'Hands-on IT infrastructure: Linux, Proxmox, Docker, and AWS',
-  'Cloud and DevOps delivery with CI/CD pipelines and containerized deployments',
+  'Hands-on infrastructure: Proxmox, Docker, Nginx, AWS, and Microsoft 365 / Entra ID',
+  'Containerized deployments: one dedicated VM per application for isolation',
   'Application development with Laravel, Flutter, and REST APIs',
-  'Automation and digital transformation of everyday business processes',
+  'Process automation with Power Automate, and IT governance guidelines',
   'Open to international opportunities in infrastructure, DevOps, and cloud',
 ];
 
@@ -47,21 +47,30 @@ export const expertise = [
   {
     no: '01',
     title: 'Infrastructure & Systems',
-    items: ['Linux', 'Proxmox', 'Windows Server', 'Networking', 'Server Administration'],
+    items: ['Linux', 'Red Hat', 'Proxmox VE', 'Windows', 'IIS', 'Networking', 'Server Administration'],
   },
   {
     no: '02',
     title: 'Cloud & DevOps',
-    items: ['AWS', 'Docker', 'CI/CD', 'Nginx', 'Git', 'GitHub Actions', 'Infrastructure Management'],
+    items: ['AWS (EC2, ALB, NLB, S3)', 'Docker', 'Docker Compose', 'Nginx', 'CI/CD', 'Git', 'GitHub Actions'],
   },
   {
     no: '03',
     title: 'Application Development',
-    items: ['PHP', 'Laravel', 'Python', 'Flutter', 'Astro', 'REST API'],
+    items: ['PHP 8', 'Laravel 12', 'Flutter', 'Python', 'Astro', 'MySQL', 'REST API'],
   },
   {
     no: '04',
     title: 'IT Operations & Governance',
-    items: ['IT Support', 'IT GRC', 'ITSM', 'IT Automation', 'IT Governance', 'Risk Management'],
+    items: [
+      'IT Support (L2/L3)',
+      'Microsoft 365 & Entra ID',
+      'Exchange Online',
+      'Power Automate',
+      'IT Governance',
+      'IT GRC',
+      'ITSM',
+      'Risk Management',
+    ],
   },
 ];
